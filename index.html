@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akshit Choudhary | Full Stack Developer</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  
+<style>
+    body {
+      background-color: #020306;
+      margin: 0;
+      overflow: hidden;
+    }
+    .loader {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background-color: #020306;
+      z-index: 10000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    .loader-text {
+      font-family: monospace;
+      font-size: 1rem;
+      letter-spacing: 0.5em;
+      color: #00f0ff;
+      text-transform: uppercase;
+    }
+    .loader-progress {
+      width: 250px; height: 1px;
+      background: rgba(0, 240, 255, 0.15);
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Intro -->
+  <div class="loader" id="loader">
+    <div class="loader-text">INITIALIZING...</div>
+    <div class="loader-progress"></div>
+  </div>
+
+  <!-- Effects & Cursors -->
+  <div class="grain"></div>
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- 3D Canvas -->
+  <div id="webgl-container"></div>
+
+  <!-- Top Navigation -->
+  <header class="top-nav">
+
+    <nav class="main-nav">
+      <a href="#about" class="nav-link">ABOUT</a>
+      <a href="#work" class="nav-link">WORK</a>
+      <a href="#skills" class="nav-link">SKILLS</a>
+      <a href="#contact" class="nav-link">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- Content -->
+  <main id="smooth-wrapper">
+    <div id="smooth-content">
+      
+      <!-- HERO -->
+      <section id="hero" class="section-container">
+        
+        <div class="hero-content-wrapper gs-reveal">
+          <div class="hero-card-inner">
+            <!-- Front Side: Name & Description -->
+            <div class="hero-card-front">
+              <div class="hero-top-label">
+                <span class="line"></span> FULL STACK DEVELOPER <span class="dim">
+              </div>
+              
+              <h1 class="hero-title">
+                <span class="text-white">Akshit</span><br>
+                <span class="text-cyan">Choudhary</span>
+              </h1>
+
+              <div class="hero-bottom-text">
+                <span class="text-cyan">I BUILD</span> PRODUCTION MERN<br>
+                SYSTEMS & REAL-TIME PLATFORMS.<br>
+                <span class="dim">—</span> DESIGNED TO SCALE,<br>
+                INTEGRATED WITH CARE,<br>
+                PERFORMANCE-TUNED TO FEEL<br>
+                INSTANT.
+              </div>
+            </div>
+
+            <!-- Back Side: Profile Image -->
+            <div class="hero-card-back">
+              <div class="profile-card-back-wrapper">
+                <div class="profile-image-container">
+                  <img src="/profile.jpg" alt="Akshit Choudhary" class="profile-image">
+                  <div class="profile-overlay"></div>
+                  <div class="scanlines"></div>
+                </div>
+                <div class="profile-back-info">
+                  <h3>AKSHIT CHOUDHARY</h3>
+                  <p>Full Stack Developer</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-3d-container-wrapper gs-reveal">
+          <div id="hero-3d-canvas-container"></div>
+        </div>
+
+        <div class="scroll-prompt">
+          SCROLL<br>
+          <div class="scroll-line"></div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="section-container about-split">
+        <!-- Left: 3D AI Animated Model -->
+        <div class="about-3d-container gs-reveal" id="about-3d-canvas-container"></div>
+        
+        <!-- Right: Text Content -->
+        <div class="about-text-content">
+          <div class="section-label gs-reveal">
+            <span class="line"></span> 01 — EXPERIENCE
+          </div>
+          
+          <h2 class="section-title gs-reveal" style="font-size: clamp(2rem, 4vw, 3.5rem); margin-bottom: 3rem;">
+            Where I've Worked.
+          </h2>
+
+          <div class="experience-list gs-reveal">
+            <!-- Experience Item 1 -->
+            <div class="experience-item">
+              <div class="exp-indicator">
+                <div class="exp-dot"></div>
+                <div class="exp-line"></div>
+              </div>
+              <div class="exp-content">
+                <div class="exp-header">
+                  <h3 class="exp-title">Full Stack Developer</h3>
+                  <span class="exp-date">Jul 2024 — Present</span>
+                </div>
+                <h4 class="exp-company"><i class="ph ph-buildings"></i> Techsage Dynamic Solutions</h4>
+                <p class="exp-desc">Architecting and building scalable MERN stack applications. Designing production-ready systems and integrating complex third-party APIs end-to-end for global clients across India and the US.</p>
+                <div class="exp-tags">
+                  <span class="exp-tag">React.js</span>
+                  <span class="exp-tag">Node.js</span>
+                  <span class="exp-tag">MongoDB</span>
+                  <span class="exp-tag">Express</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Experience Item 2 -->
+            <div class="experience-item">
+              <div class="exp-indicator">
+                <div class="exp-dot"></div>
+              </div>
+              <div class="exp-content">
+                <div class="exp-header">
+                  <h3 class="exp-title">Freelance Developer</h3>
+                  <span class="exp-date">2023 — 2024</span>
+                </div>
+                <h4 class="exp-company"><i class="ph ph-laptop"></i> Independent Clients</h4>
+                <p class="exp-desc">Developed and deployed multiple high-performance web applications and real-time systems, focusing on optimized query plans, robust deployment hygiene, and pixel-perfect UIs.</p>
+                <div class="exp-tags">
+                  <span class="exp-tag">JavaScript</span>
+                  <span class="exp-tag">TailwindCSS</span>
+                  <span class="exp-tag">REST APIs</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats Row Restored -->
+          <div class="stats-row gs-reveal">
+            <div class="stat">
+              <h4>10+</h4>
+              <span>PRODUCTION APPS</span>
+            </div>
+            <div class="stat">
+              <h4>2 yr+</h4>
+              <span>SHIPPING AT SCALE</span>
+            </div>
+            <div class="stat">
+              <h4>MCA '25</h4>
+              <span>GALGOTIAS UNIVERSITY</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- WORK -->
+      <section id="work" class="section-container">
+        <div class="section-label gs-reveal">
+          <span class="line"></span> 02 — SELECTED WORK
+        </div>
+        <h2 class="section-title gs-reveal">Things I've buil & shipped.</h2>
+
+        <div class="work-grid">
+          <!-- Card 1 -->
+          <div class="work-card gs-reveal">
+            <div class="card-glow"></div>
+            <div class="card-corners"></div>
+            <div class="card-top">
+              <div class="card-label">01 — Current</div>
+              <a href="#" class="card-link"><i class="ph ph-arrow-up-right"></i></a>
+            </div>
+            <h3><i class="ph ph-qr-code"></i> LetUsNudge</h3>
+            <p>Restaurant table-management & customer engagement platform for a New Jersey-based client. QR-driven flows, time-bound offers, automated table-exit, and email/SMS targeting. Improved table turnover and operational efficiency.</p>
+            <div class="tags">
+              <span>REACT</span><span>NODE</span><span>EXPRESS</span><span>MONGODB</span><span>TAILWIND</span>
+            </div>
+          </div>
+          
+          <!-- Card 2 -->
+          <div class="work-card gs-reveal">
+            <div class="card-glow"></div>
+            <div class="card-corners"></div>
+            <div class="card-top">
+              <div class="card-label">02 — Production</div>
+              <a href="#" class="card-link"><i class="ph ph-arrow-up-right"></i></a>
+            </div>
+            <h3><i class="ph ph-storefront"></i> Siyaram's — devo.co.in</h3>
+            <p>Developed & deployed Siyaram's product collection site with an integrated store-locator to drive offline customer engagement. Managed the full staging-to-production pipeline.</p>
+            <div class="tags">
+              <span>REACT</span><span>NODE</span><span>CI/CD</span><span>DEPLOYMENT</span>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="work-card gs-reveal">
+            <div class="card-glow"></div>
+            <div class="card-corners"></div>
+            <div class="card-top">
+              <div class="card-label">03 — SaaS</div>
+              <a href="#" class="card-link"><i class="ph ph-github-logo"></i></a>
+            </div>
+            <h3><i class="ph ph-shield-check"></i> Rewardify</h3>
+            <p>Multi-tenant SaaS for QR-based customer engagement & OTP authentication. Built the reward engine, data capture, targeted email/SMS campaigns, 14-day free trial and Razorpay subscriptions.</p>
+            <div class="tags">
+              <span>MERN</span><span>RAZORPAY</span><span>MULTI-TENANT</span><span>OTP</span>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="work-card gs-reveal">
+            <div class="card-glow"></div>
+            <div class="card-corners"></div>
+            <div class="card-top">
+              <div class="card-label">04 — E-commerce</div>
+              <a href="#" class="card-link"><i class="ph ph-github-logo"></i></a>
+            </div>
+            <h3><i class="ph ph-shopping-cart"></i> FOREVER</h3>
+            <p>Full-stack clothing storefront built on MERN with a responsive Tailwind UI. Secure backend, admin panel, product/order management. Razorpay + Stripe payments. Cloudinary for media.</p>
+            <div class="tags">
+              <span>MERN</span><span>STRIPE</span><span>RAZORPAY</span><span>CLOUDINARY</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" class="section-container">
+        <div class="section-label gs-reveal">
+          <span class="line"></span> 03 — STACK
+        </div>
+        <h2 class="section-title gs-reveal">Tools I reach for.</h2>
+
+        <div class="skills-grid gs-reveal">
+          <div class="skill-category">
+            <div class="skill-label"><i class="ph ph-browser"></i> FRONTEND</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Angular</span>
+              <span class="skill-tag">React.js</span>
+              <span class="skill-tag">TypeScript</span>
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">HTML5</span>
+              <span class="skill-tag">CSS3</span>
+              <span class="skill-tag">Tailwind CSS</span>
+              <span class="skill-tag">RxJS</span>
+            </div>
+          </div>
+          <div class="skill-category">
+            <div class="skill-label"><i class="ph ph-hard-drives"></i> BACKEND</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Node.js</span>
+              <span class="skill-tag">Express.js</span>
+              <span class="skill-tag">NestJS</span>
+              <span class="skill-tag">REST APIs</span>
+              <span class="skill-tag">WebSocket</span>
+              <span class="skill-tag">Firebase</span>
+            </div>
+          </div>
+          <div class="skill-category">
+            <div class="skill-label"><i class="ph ph-database"></i> DATABASES</div>
+            <div class="skill-tags">
+              <span class="skill-tag">MongoDB</span>
+              <span class="skill-tag">PostgreSQL</span>
+              <span class="skill-tag">MySQL</span>
+              <span class="skill-tag">Redis</span>
+            </div>
+          </div>
+          <div class="skill-category">
+            <div class="skill-label"><i class="ph ph-shield-check"></i> AUTH</div>
+            <div class="skill-tags">
+              <span class="skill-tag">JWT</span>
+              <span class="skill-tag">OTP-based Auth</span>
+              <span class="skill-tag">OAuth2</span>
+              <span class="skill-tag">Session Management</span>
+              <span class="skill-tag">Token Blacklisting</span>
+            </div>
+          </div>
+          <div class="skill-category">
+            <div class="skill-label"><i class="ph ph-rocket-launch"></i> DEVOPS</div>
+            <div class="skill-tags">
+              <span class="skill-tag">CI/CD Pipelines</span>
+              <span class="skill-tag">Docker</span>
+              <span class="skill-tag">Git</span>
+              <span class="skill-tag">Bitbucket</span>
+              <span class="skill-tag">Jira</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="section-container">
+        <div class="section-label gs-reveal">
+          <span class="line"></span> 04 — GET IN TOUCH
+        </div>
+        <h2 class="section-title gs-reveal">Let's build<br>something.</h2>
+
+        <div class="contact-content gs-reveal">
+          <p>Open to high-impact full-stack roles and engineered collaborations. The<br>fastest way to reach me is email.</p>
+          
+          <div class="contact-links">
+            <a href="mailto:akshit8859@gmail.com" class="contact-box highlight">
+              AKSHIT8859@GMAIL.COM →
+            </a>
+            <a href="https://github.com/akshit-choudharyy" target="_blank" class="contact-box">
+              GITHUB
+            </a>
+            <a href="https://linkedin.com/in/akshit-choudhary" target="_blank" class="contact-box">
+              LINKEDIN
+            </a>
+          </div>
+        </div>
+
+        <footer class="footer gs-reveal">
+          <span>+91 8859482308</span>
+          <span>MCA · GALGOTIAS UNIVERSITY</span>
+          <span>© 2026 AKSHIT CHOUDHARY</span>
+        </footer>
+      </section>
+
+    </div>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
