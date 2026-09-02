@@ -39,13 +39,49 @@
       background: rgba(0, 240, 255, 0.15);
       margin-top: 20px;
     }
+
+    /* Coffee mug + cycling name (also defined in style.css; duplicated
+       here so the loader looks correct before style.css finishes loading) */
+    .loader-mug { margin-bottom: 20px; }
+    .loader-mug svg { width: 40px; height: 40px; display: block; }
+    .steam-line { opacity: 0; animation: steamRise 2.2s ease-in-out infinite; transform-origin: center; }
+    .steam-line.s1 { animation-delay: 0s; }
+    .steam-line.s2 { animation-delay: 0.4s; }
+    .steam-line.s3 { animation-delay: 0.8s; }
+    @keyframes steamRise {
+      0%   { opacity: 0;   transform: translateY(4px); }
+      30%  { opacity: 0.8; transform: translateY(0); }
+      70%  { opacity: 0.8; transform: translateY(-4px); }
+      100% { opacity: 0;   transform: translateY(-10px); }
+    }
+    .loader-name {
+      display: inline-block;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .loader-name.fade { opacity: 0; transform: translateY(6px); }
   </style>
 </head>
 <body>
 
   <!-- Loading Intro -->
   <div class="loader" id="loader">
-    <div class="loader-text">INITIALIZING...</div>
+    <div class="loader-mug" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="steam-line s1" d="M20 18c-3-4 3-6 0-10" stroke="#00f0ff" stroke-width="2" stroke-linecap="round"/>
+        <path class="steam-line s2" d="M32 18c-3-4 3-6 0-10" stroke="#00f0ff" stroke-width="2" stroke-linecap="round"/>
+        <path class="steam-line s3" d="M44 18c-3-4 3-6 0-10" stroke="#00f0ff" stroke-width="2" stroke-linecap="round"/>
+        <path d="M14 26h36v18a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10V26z" stroke="#00f0ff" stroke-width="2"/>
+        <path d="M50 30h4a6 6 0 0 1 0 12h-4" stroke="#00f0ff" stroke-width="2"/>
+        <line x1="14" y1="26" x2="50" y2="26" stroke="#00f0ff" stroke-width="2"/>
+      </svg>
+    </div>
+    <!-- Cycling Name -->
+    <div class="loader-name-wrapper">
+      <div class="loader-name active" id="loader-name">Akshit</div>
+    </div>
+
     <div class="loader-progress"></div>
   </div>
 
@@ -59,11 +95,14 @@
 
   <!-- Top Navigation -->
   <header class="top-nav">
-
+    <a href="#hero" class="logo">
+      <span class="dot"></span>
+      <span class="logo-text">AKSHIT<span class="text-cyan">.DEV</span></span>
+    </a>
     <nav class="main-nav">
       <a href="#about" class="nav-link">ABOUT</a>
       <a href="#work" class="nav-link">WORK</a>
-      <a href="#skills" class="nav-link">SKILLS</a>
+      <a href="#skills" class="nav-link">STACK</a>
       <a href="#contact" class="nav-link">CONTACT</a>
     </nav>
   </header>
@@ -89,12 +128,10 @@
               </h1>
 
               <div class="hero-bottom-text">
-                <span class="text-cyan">I BUILD</span> PRODUCTION MERN<br>
-                SYSTEMS & REAL-TIME PLATFORMS.<br>
-                <span class="dim">—</span> DESIGNED TO SCALE,<br>
-                INTEGRATED WITH CARE,<br>
-                PERFORMANCE-TUNED TO FEEL<br>
-                INSTANT.
+                <span class="text-cyan">I am a</span> Full Stack Developer<br>
+                building scalable web apps using Node.js, React.js, and Angular <br>
+                <span class="dim">—</span> experience in microservices architecture, Agile, and AWS cloud deployment..<br>
+               
               </div>
             </div>
 
@@ -153,12 +190,22 @@
                   <span class="exp-date">Jul 2024 — Present</span>
                 </div>
                 <h4 class="exp-company"><i class="ph ph-buildings"></i> Techsage Dynamic Solutions</h4>
-                <p class="exp-desc">Architecting and building scalable MERN stack applications. Designing production-ready systems and integrating complex third-party APIs end-to-end for global clients across India and the US.</p>
+                <ul class="exp-points">
+                  <li>Designed and deployed the Siyaram's brand website (devo.co.in) with product catalogue and an integrated store locator using the MERN stack, directly improving offline customer acquisition.</li>
+                  <li>Architected and built LetUsNudge (letusnudge.com) — a full-featured restaurant table management and customer engagement platform for a US-based client (New Jersey), increasing table turnover and operational efficiency.</li>
+                  <li>Contributed to OLF v2.0, a full-stack IRCTC food ordering aggregator platform connecting customers, vendors, and administrators through a unified ecosystem.</li>
+                  <li>Built analytics and operational dashboards that identified regional growth opportunities, helping increase daily order volume from 100–130 orders/day to over 200 orders/day (60%+ growth).</li>
+                </ul>
                 <div class="exp-tags">
                   <span class="exp-tag">React.js</span>
                   <span class="exp-tag">Node.js</span>
                   <span class="exp-tag">MongoDB</span>
                   <span class="exp-tag">Express</span>
+                  <span class="exp-tag">AWS</span>
+                  <span class="exp-tag">PostgreSQL</span>
+                  <span class="exp-tag">TailwindCSS</span>
+                  <span class="exp-tag">JWT Auth</span>
+                  <span class="exp-tag">REST APIs</span>
                 </div>
               </div>
             </div>
@@ -212,64 +259,64 @@
 
         <div class="work-grid">
           <!-- Card 1 -->
-          <div class="work-card gs-reveal">
+          <a href="https://letusnudge.com/" target="_blank" rel="noopener noreferrer" class="work-card gs-reveal">
             <div class="card-glow"></div>
             <div class="card-corners"></div>
             <div class="card-top">
               <div class="card-label">01 — Current</div>
-              <a href="#" class="card-link"><i class="ph ph-arrow-up-right"></i></a>
+              <span class="card-link"><i class="ph ph-arrow-up-right"></i></span>
             </div>
             <h3><i class="ph ph-qr-code"></i> LetUsNudge</h3>
             <p>Restaurant table-management & customer engagement platform for a New Jersey-based client. QR-driven flows, time-bound offers, automated table-exit, and email/SMS targeting. Improved table turnover and operational efficiency.</p>
             <div class="tags">
               <span>REACT</span><span>NODE</span><span>EXPRESS</span><span>MONGODB</span><span>TAILWIND</span>
             </div>
-          </div>
+          </a>
           
           <!-- Card 2 -->
-          <div class="work-card gs-reveal">
+          <a href="https://devo.co.in/" target="_blank" rel="noopener noreferrer" class="work-card gs-reveal">
             <div class="card-glow"></div>
             <div class="card-corners"></div>
             <div class="card-top">
               <div class="card-label">02 — Production</div>
-              <a href="#" class="card-link"><i class="ph ph-arrow-up-right"></i></a>
+              <span class="card-link"><i class="ph ph-arrow-up-right"></i></span>
             </div>
             <h3><i class="ph ph-storefront"></i> Siyaram's — devo.co.in</h3>
             <p>Developed & deployed Siyaram's product collection site with an integrated store-locator to drive offline customer engagement. Managed the full staging-to-production pipeline.</p>
             <div class="tags">
               <span>REACT</span><span>NODE</span><span>CI/CD</span><span>DEPLOYMENT</span>
             </div>
-          </div>
+          </a>
 
           <!-- Card 3 -->
-          <div class="work-card gs-reveal">
+          <a href="https://olfstores.com/" target="_blank" rel="noopener noreferrer" class="work-card gs-reveal">
             <div class="card-glow"></div>
             <div class="card-corners"></div>
             <div class="card-top">
-              <div class="card-label">03 — SaaS</div>
-              <a href="#" class="card-link"><i class="ph ph-github-logo"></i></a>
+              <div class="card-label">03 — Food-Tech</div>
+              <span class="card-link"><i class="ph ph-arrow-up-right"></i></span>
             </div>
-            <h3><i class="ph ph-shield-check"></i> Rewardify</h3>
-            <p>Multi-tenant SaaS for QR-based customer engagement & OTP authentication. Built the reward engine, data capture, targeted email/SMS campaigns, 14-day free trial and Razorpay subscriptions.</p>
+            <h3><i class="ph ph-cooking-pot"></i> OLF v2.0</h3>
+            <p>Full-stack IRCTC food ordering aggregator platform connecting customers, vendors, and administrators through a unified ecosystem. Built analytics dashboards that grew daily orders from ~130 to 200+/day.</p>
             <div class="tags">
-              <span>MERN</span><span>RAZORPAY</span><span>MULTI-TENANT</span><span>OTP</span>
+              <span>MERN</span><span>REST APIs</span><span>ANALYTICS</span><span>AGGREGATOR</span>
             </div>
-          </div>
+          </a>
 
           <!-- Card 4 -->
-          <div class="work-card gs-reveal">
+          <a href="https://forever-henna.vercel.app/" target="_blank" rel="noopener noreferrer" class="work-card gs-reveal">
             <div class="card-glow"></div>
             <div class="card-corners"></div>
             <div class="card-top">
               <div class="card-label">04 — E-commerce</div>
-              <a href="#" class="card-link"><i class="ph ph-github-logo"></i></a>
+              <span class="card-link"><i class="ph ph-arrow-up-right"></i></span>
             </div>
             <h3><i class="ph ph-shopping-cart"></i> FOREVER</h3>
             <p>Full-stack clothing storefront built on MERN with a responsive Tailwind UI. Secure backend, admin panel, product/order management. Razorpay + Stripe payments. Cloudinary for media.</p>
             <div class="tags">
               <span>MERN</span><span>STRIPE</span><span>RAZORPAY</span><span>CLOUDINARY</span>
             </div>
-          </div>
+          </a>
         </div>
       </section>
 
@@ -319,7 +366,11 @@
             <div class="skill-tags">
               <span class="skill-tag">JWT</span>
               <span class="skill-tag">OTP-based Auth</span>
+              <span class="skill-tag">Razorpay</span>
+              <span class="skill-tag">Stripe</span>
               <span class="skill-tag">OAuth2</span>
+              <span class="skill-tag">CORS</span>
+              <span class="skill-tag">Rate Limiting</span>
               <span class="skill-tag">Session Management</span>
               <span class="skill-tag">Token Blacklisting</span>
             </div>
@@ -328,10 +379,16 @@
             <div class="skill-label"><i class="ph ph-rocket-launch"></i> DEVOPS</div>
             <div class="skill-tags">
               <span class="skill-tag">CI/CD Pipelines</span>
+              <span class="skill-tag">AWS</span>
+              <span class="skill-tag">Nginx</span>
+              <span class="skill-tag">Vercel</span>
               <span class="skill-tag">Docker</span>
               <span class="skill-tag">Git</span>
               <span class="skill-tag">Bitbucket</span>
               <span class="skill-tag">Jira</span>
+              <span class="skill-tag">Postman</span>
+
+
             </div>
           </div>
         </div>
@@ -354,7 +411,7 @@
             <a href="https://github.com/akshit-choudharyy" target="_blank" class="contact-box">
               GITHUB
             </a>
-            <a href="https://linkedin.com/in/akshit-choudhary" target="_blank" class="contact-box">
+            <a href="https://www.linkedin.com/in/akshit-choudhary-562756217/" target="_blank" class="contact-box">
               LINKEDIN
             </a>
           </div>

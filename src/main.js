@@ -11,12 +11,56 @@ const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 ).matches;
 
+// Loader: cycle the name through different scripts while the
+// page (and its 3D assets) are loading.
+const loaderNames = [
+  "AKSHIT",
+  "アクシット",
+  "अक्षित",
+  "AKSHIT",
+];
+let loaderIndex = 0;
+let loaderInterval = null;
+const loaderNameEl = document.getElementById("loader-name");
+
+function cycleLoaderName() {
+  if (!loaderNameEl) return;
+
+  const applyNext = () => {
+    loaderIndex = (loaderIndex + 1) % loaderNames.length;
+    loaderNameEl.textContent = loaderNames[loaderIndex];
+  };
+
+  if (prefersReducedMotion) {
+    applyNext();
+    return;
+  }
+
+  loaderNameEl.classList.add("fade");
+  setTimeout(() => {
+    applyNext();
+    loaderNameEl.classList.remove("fade");
+  }, 300);
+}
+
+if (loaderNameEl) {
+  loaderInterval = setInterval(cycleLoaderName, 700);
+}
+
 // Initial Loading Sequence
 window.addEventListener("load", () => {
   const tl = gsap.timeline();
   const yOffset = prefersReducedMotion ? 0 : 50;
 
-  tl.to(".loader-text", { opacity: 0, duration: 0.4, delay: 1.5 })
+  tl.call(
+    () => {
+      // Stop the name cycle before it fades out
+      if (loaderInterval) clearInterval(loaderInterval);
+    },
+    [],
+    1.4,
+  )
+    .to(".loader-name-wrapper, .loader-mug", { opacity: 0, duration: 0.4, delay: 1.5 })
     .to(
       ".loader-progress",
       {
@@ -44,13 +88,13 @@ window.addEventListener("load", () => {
       "-=0.5",
     )
     .fromTo(
-      ".hero-subtitle",
+      ".hero-bottom-text",
       { y: yOffset * 0.5, opacity: 0 },
       { y: 0, opacity: 1, duration: 1, ease: "power3.out" },
       "-=0.8",
     )
     .fromTo(
-      ".scroll-indicator",
+      ".scroll-prompt",
       { opacity: 0 },
       { opacity: 0.6, duration: 1 },
       "-=0.2",
